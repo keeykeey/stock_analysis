@@ -9,3 +9,5 @@ pyvenv.cfg
 .ipynb_checkpoints/
 notebook/**
 !notebook/.gitkeep
+.lock
+**/*.egg-info/
