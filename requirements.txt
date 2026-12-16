@@ -1,0 +1,6 @@
+jupyterlab
+numpy
+pandas
+matplotlib
+psycopg[binary]>=3.1,<4
+python-dotenv

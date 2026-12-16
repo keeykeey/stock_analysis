@@ -1,0 +1,11 @@
+**/.env
+**/__pycache__
+bin
+etc
+lib
+lib64
+share
+pyvenv.cfg
+.ipynb_checkpoints/
+notebook/**
+!notebook/.gitkeep
