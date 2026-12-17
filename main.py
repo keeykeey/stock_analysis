@@ -1,17 +1,16 @@
-import os
 from dotenv import load_dotenv
-from psycopg.rows import dict_row
-from db import db, constant
-import pandas as pd
-import numpy as np
-from datetime import datetime, timedelta
+from db import constant
 from repository import repository
 
 def main():
     load_dotenv()
-    rows = repository.eh("13330", 10)
-    df = pd.DataFrame(rows)
-    print(df.head())
+    brands = repository.brand_by_sec17_and_market(constant.Section17Code.FOODS, constant.MarketCode.PRIME)
+    print("Brands")
+    for b in brands:
+        print(f"  {b['code']}: {b['name']}")
+        eh = repository.eh(b['code'], 10)
+        for e in eh:
+            print(f"    date: {e['target_date']}, adj_c: {e['adj_c']}")
 
 
 if __name__ == "__main__":

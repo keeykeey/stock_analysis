@@ -24,13 +24,23 @@ def execute_query(query: str, param: tuple):
 
 
 class QueryBuilder:
-    def brand_by_one_sec17():
+    def brand_by_sec17():
         return """
             SELECT b.code as code, b.co_name as name, b.sec_17_code as sec_17_code, sc.label as scale, m.label as market
             FROM brand b
             JOIN scale_cat sc ON b.scale_cat = sc.code
             JOIN market m ON b.market_code = m.code
             WHERE b.sec_17_code = %s
+        """
+
+    def brand_by_sec17_and_market():
+        return """
+            SELECT b.code as code, b.co_name as name, b.sec_17_code as sec_17_code, sc.label as scale, m.label as market
+            FROM brand b
+            JOIN scale_cat sc ON b.scale_cat = sc.code
+            JOIN market m ON b.market_code = m.code
+            WHERE b.sec_17_code = %s
+            AND b.market_code = %s
         """
 
 
